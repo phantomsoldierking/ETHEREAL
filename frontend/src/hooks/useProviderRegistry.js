@@ -1,5 +1,5 @@
 import { useWriteContract, useReadContract, useAccount } from "wagmi";
-import { parseEther } from "viem";
+import { parseEther, zeroAddress } from "viem";
 import REGISTRY_ABI from "../abis/ProviderRegistry.json";
 import addresses from "../contracts/addresses.json";
 
@@ -28,7 +28,7 @@ export function useProviderInfo(address) {
     address: REGISTRY_ADDRESS,
     abi: REGISTRY_ABI,
     functionName: "providers",
-    args: address ? [address] : undefined,
+    args: [address || zeroAddress],
     query: {
       enabled: Boolean(address)
     }

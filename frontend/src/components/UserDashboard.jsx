@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useUserDeals } from "../hooks/useStorageMarket";
 import NewDealModal from "./NewDealModal";
 import DealCard from "./DealCard";
+import UploadedFilesVault from "./UploadedFilesVault";
 
 export default function UserDashboard() {
   const [open, setOpen] = useState(false);
@@ -33,6 +34,7 @@ export default function UserDashboard() {
         ))}
       </div>
 
+      <UploadedFilesVault />
       <NewDealModal open={open} onClose={() => setOpen(false)} />
     </motion.section>
   );

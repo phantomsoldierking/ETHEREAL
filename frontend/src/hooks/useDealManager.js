@@ -1,4 +1,5 @@
 import { useReadContract, useAccount } from "wagmi";
+import { zeroAddress } from "viem";
 import DEAL_MANAGER_ABI from "../abis/DealManager.json";
 import addresses from "../contracts/addresses.json";
 
@@ -18,7 +19,7 @@ export function useManagedUserDeals() {
     address: DEAL_MANAGER_ADDRESS,
     abi: DEAL_MANAGER_ABI,
     functionName: "getDealsForUser",
-    args: address ? [address] : undefined,
+    args: [address || zeroAddress],
     query: { enabled: Boolean(address) }
   });
 }
@@ -29,7 +30,7 @@ export function useManagedProviderDeals() {
     address: DEAL_MANAGER_ADDRESS,
     abi: DEAL_MANAGER_ABI,
     functionName: "getDealsForProvider",
-    args: address ? [address] : undefined,
+    args: [address || zeroAddress],
     query: { enabled: Boolean(address) }
   });
 }

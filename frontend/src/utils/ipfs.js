@@ -1,5 +1,6 @@
 const PINATA_UPLOAD_V3 = "https://uploads.pinata.cloud/v3/files";
 const PINATA_UPLOAD_LEGACY = "https://api.pinata.cloud/pinning/pinFileToIPFS";
+const PINATA_GATEWAY = import.meta.env.VITE_PINATA_GATEWAY || "https://gateway.pinata.cloud/ipfs";
 
 function normalizeErrorMessage(prefix, payload, status) {
   if (!payload) return `${prefix} (${status})`;
@@ -134,4 +135,17 @@ export async function uploadToIPFS(file) {
       );
     }
   }
+}
+
+export async function fetchEncryptedFromIPFS(cid) {
+  if (!cid) throw new Error("CID is required.");
+  const normalized = String(PINATA_GATEWAY).replace(/\/$/, "");
+  const url = `${normalized}/${cid}`;
+  const res = await fetch(url);
+
+  if (!res.ok) {
+    const payload = await parseJsonSafe(res);
+    throw new Error(normalizeErrorMessage("Failed to fetch encrypted file", payload, res.status));
+  }
+  return res.arrayBuffer();
 }

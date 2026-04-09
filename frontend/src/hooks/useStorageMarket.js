@@ -1,5 +1,5 @@
 import { useWriteContract, useReadContract, useAccount } from "wagmi";
-import { parseEther, keccak256 } from "viem";
+import { parseEther, keccak256, zeroAddress } from "viem";
 import MARKET_ABI from "../abis/StorageMarket.json";
 import addresses from "../contracts/addresses.json";
 
@@ -112,7 +112,7 @@ export function useUserDeals() {
     address: MARKET_ADDRESS,
     abi: MARKET_ABI,
     functionName: "getUserDeals",
-    args: address ? [address] : undefined,
+    args: [address || zeroAddress],
     query: {
       enabled: Boolean(address)
     }
@@ -126,7 +126,7 @@ export function useProviderDeals() {
     address: MARKET_ADDRESS,
     abi: MARKET_ABI,
     functionName: "getProviderDeals",
-    args: address ? [address] : undefined,
+    args: [address || zeroAddress],
     query: {
       enabled: Boolean(address)
     }

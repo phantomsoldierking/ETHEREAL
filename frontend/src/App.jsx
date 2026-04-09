@@ -6,6 +6,7 @@ import GlitchText from "./components/CyberpunkUI/GlitchText";
 import WalletConnect from "./components/WalletConnect";
 import UserDashboard from "./components/UserDashboard";
 import ProviderDashboard from "./components/ProviderDashboard";
+import AppErrorBoundary from "./components/AppErrorBoundary";
 
 const REVEAL = {
   hidden: { opacity: 0, y: 30 },
@@ -132,21 +133,23 @@ export default function App() {
         </div>
       </section>
 
-      <section id="portal" className="portal-zone pixel-border elevated">
-        <div className="panel-head">
-          <h2>Protocol Portal</h2>
-        </div>
-
-        {!isConnected ? (
-          <div className="terminal">
-            <p>Connect your wallet to enter the user/provider dashboards.</p>
+      <AppErrorBoundary>
+        <section id="portal" className="portal-zone pixel-border elevated">
+          <div className="panel-head">
+            <h2>Protocol Portal</h2>
           </div>
-        ) : role === "user" ? (
-          <UserDashboard />
-        ) : (
-          <ProviderDashboard />
-        )}
-      </section>
+
+          {!isConnected ? (
+            <div className="terminal">
+              <p>Connect your wallet to enter the user/provider dashboards.</p>
+            </div>
+          ) : role === "user" ? (
+            <UserDashboard />
+          ) : (
+            <ProviderDashboard />
+          )}
+        </section>
+      </AppErrorBoundary>
 
       <section className="terminal pixel-border elevated">
         <h3>TX LOG</h3>

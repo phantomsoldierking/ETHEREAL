@@ -5,10 +5,27 @@ import { useDeal, useAcceptDeal, useSubmitProof, useCancelDeal, useReportFailure
 
 const STATUS = ["OPEN", "ACTIVE", "DONE", "FAILED", "CANCELLED"];
 
-function progressPct(deal) {
-  if (!deal || Number(deal.status) !== 1) return 0;
-  const elapsed = Math.max(0, Math.floor(Date.now() / 1000) - Number(deal.startTime));
-  const total = Number(deal.durationSeconds || 1);
+function getField(deal, key, index, fallback) {
+  if (!deal) return fallback;
+  if (deal[key] !== undefined && deal[key] !== null) return deal[key];
+  if (deal[index] !== undefined && deal[index] !== null) return deal[index];
+  return fallback;
+}
+
+function getDealView(deal) {
+  return {
+    status: Number(getField(deal, "status", 8, 0)),
+    fileSizeBytes: Number(getField(deal, "fileSizeBytes", 4, 0)),
+    durationSeconds: Number(getField(deal, "durationSeconds", 5, 0)),
+    startTime: Number(getField(deal, "startTime", 6, 0)),
+    priceTotal: getField(deal, "priceTotal", 7, 0n)
+  };
+}
+
+function progressPct(view) {
+  if (!view || view.status !== 1) return 0;
+  const elapsed = Math.max(0, Math.floor(Date.now() / 1000) - Number(view.startTime || 0));
+  const total = Number(view.durationSeconds || 1);
   return Math.min(100, Math.round((elapsed / total) * 100));
 }
 
@@ -20,13 +37,15 @@ export default function DealCard({ dealId, role }) {
   const { reportFailure, isPending: reporting } = useReportFailure();
   const [proofHash, setProofHash] = useState("");
 
-  const pct = useMemo(() => progressPct(deal), [deal]);
+  const view = useMemo(() => getDealView(deal), [deal]);
+  const pct = useMemo(() => progressPct(view), [view]);
 
   if (!deal) return null;
 
-  const status = Number(deal.status);
-  const fileSizeMB = (Number(deal.fileSizeBytes) / (1024 * 1024)).toFixed(2);
-  const durationHours = (Number(deal.durationSeconds) / 3600).toFixed(2);
+  const status = view.status;
+  const fileSizeMB = (view.fileSizeBytes / (1024 * 1024)).toFixed(2);
+  const durationHours = (view.durationSeconds / 3600).toFixed(2);
+  const safePrice = typeof view.priceTotal === "bigint" ? view.priceTotal : 0n;
 
   return (
     <motion.article
@@ -43,7 +62,7 @@ export default function DealCard({ dealId, role }) {
       </div>
       <div className="deal-stat">{fileSizeMB} MB</div>
       <div className="deal-stat">{durationHours} HOURS</div>
-      <div className="deal-stat">{Number(formatEther(deal.priceTotal)).toFixed(4)} ETH</div>
+      <div className="deal-stat">{Number(formatEther(safePrice)).toFixed(4)} ETH</div>
 
       <div className="progress-wrap">
         <div className="progress-bar" style={{ width: `${pct}%` }} />

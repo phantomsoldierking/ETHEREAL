@@ -574,7 +574,7 @@ body {
   background: rgba(3, 8, 14, 0.8);
   display: grid;
   place-items: center;
-  z-index: 9;
+  z-index: 2000;
 }
 
 .modal {
@@ -608,6 +608,37 @@ body {
   display: flex;
   justify-content: flex-end;
   gap: 0.55rem;
+}
+
+.vault-section {
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.vault-card {
+  border-radius: 14px;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.vault-card h4 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--accent-teal);
+}
+
+.vault-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
 }
 
 .glitch {
